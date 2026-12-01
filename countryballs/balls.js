@@ -29,6 +29,9 @@ const C = {
   spain:{name:'Испания',emoji:'🇪🇸',acc:'none',flag:()=>`<rect x="-50" y="-50" width="100" height="25" fill="#AA151B"/><rect x="-50" y="-25" width="100" height="50" fill="#F1BF00"/><rect x="-50" y="25" width="100" height="25" fill="#AA151B"/><rect x="-32" y="-14" width="14" height="24" rx="3" fill="#AA151B" stroke="#7a5a00" stroke-width="1.5"/>`},
   indonesia:{name:'Индонезия',emoji:'🇮🇩',acc:'none',flag:()=>hstripes(['#CE1126','#fff'])},
   argentina:{name:'Аргентина',emoji:'🇦🇷',acc:'none',flag:()=>hstripes(['#74ACDF','#fff','#74ACDF'])+`<circle r="8" fill="#F6B40E" stroke="#85340A" stroke-width="1"/>`},
+  poland:{name:'Польша',emoji:'🇵🇱',acc:'none',flag:()=>hstripes(['#fff','#DC143C'])},
+  netherlands:{name:'Нидерланды',emoji:'🇳🇱',acc:'none',flag:()=>hstripes(['#AE1C28','#fff','#21468B'])},
+  greece:{name:'Греция',emoji:'🇬🇷',acc:'none',flag:()=>{let s='';for(let i=0;i<9;i++)s+=`<rect x="-50" y="${-50+i*100/9}" width="100" height="${100/9+.3}" fill="${i%2?'#fff':'#0D5EAF'}"/>`;return s+`<rect x="-50" y="-50" width="${500/9}" height="${500/9}" fill="#0D5EAF"/><rect x="${-50+200/9}" y="-50" width="${100/9}" height="${500/9}" fill="#fff"/><rect x="-50" y="${-50+200/9}" width="${500/9}" height="${100/9}" fill="#fff"/>`}},
 };
 
 /* ================== АКСЕССУАРЫ ================== */

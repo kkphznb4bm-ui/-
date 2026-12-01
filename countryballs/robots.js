@@ -184,3 +184,12 @@ const INDONESIA_PARTS=()=>GENERIC_PARTS({leg:'#CE1126',arm:'#f8f9fa',accent:'#CE
 const ARGENTINA_PARTS=()=>GENERIC_PARTS({leg:'#111',arm:'#74ACDF',accent:'#fff',body:'#74ACDF',roof:'#fff',sign:'AR ⚽',signColor:'#74ACDF',hood:'#f8f9fa',
   bodyDecor:`${[-90,-50,-10,30,70].map(x=>`<rect x="${x}" y="-34" width="20" height="68" fill="#fff"/>`).join('')}<circle cx="0" cy="0" r="12" fill="#F6B40E" stroke="#85340A" stroke-width="2"/>`,
   hoodDecor:`<path d="M-28,-24 h56" stroke="#74ACDF" stroke-width="6"/>`});
+const POLAND_PARTS=()=>GENERIC_PARTS({leg:'#DC143C',arm:'#f8f9fa',accent:'#DC143C',body:'#f8f9fa',roof:'#DC143C',sign:'PL 🚀',signColor:'#DC143C',hood:'#f8f9fa',
+  bodyDecor:`<rect x="-110" y="0" width="220" height="34" fill="#DC143C"/><text x="0" y="-8" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="18" fill="#DC143C">POLSKA</text>`,
+  hoodDecor:`<path d="M-26,-26 Q0,-56 26,-26" fill="#cfd8dc" stroke="#111" stroke-width="2"/><circle cy="-40" r="7" fill="#9fd3ff" stroke="#111" stroke-width="2"/>`});
+const NETHERLANDS_PARTS=()=>GENERIC_PARTS({leg:'#21468B',arm:'#FF7F00',accent:'#fff',body:'#FF7F00',roof:'#AE1C28',sign:'NL 🚲',signColor:'#FF7F00',hood:'#f8f9fa',
+  bodyDecor:`<rect x="-110" y="-34" width="220" height="14" fill="#AE1C28"/><rect x="-110" y="20" width="220" height="14" fill="#21468B"/><text x="0" y="10" text-anchor="middle" font-size="26">🌷</text>`,
+  hoodDecor:`<path d="M-26,-26 L-14,-44 H14 L26,-26Z" fill="#FF7F00" stroke="#111" stroke-width="2"/>`});
+const GREECE_PARTS=()=>GENERIC_PARTS({leg:'#0D5EAF',arm:'#f8f9fa',accent:'#0D5EAF',body:'#f8f9fa',roof:'#0D5EAF',sign:'GR 🏛️',signColor:'#0D5EAF',hood:'#f8f9fa',
+  bodyDecor:`${[...Array(5)].map((_,i)=>`<rect x="-110" y="${-34+i*15}" width="220" height="7" fill="#0D5EAF"/>`).join('')}<rect x="-110" y="-34" width="60" height="40" fill="#0D5EAF"/><rect x="-86" y="-34" width="12" height="40" fill="#fff"/><rect x="-110" y="-20" width="60" height="12" fill="#fff"/>`,
+  hoodDecor:`<path d="M-26,-26 Q0,-40 26,-26" fill="none" stroke="#2f9e44" stroke-width="5"/>${[-18,-6,6,18].map(x=>`<ellipse cx="${x}" cy="-32" rx="5" ry="3" fill="#2f9e44"/>`).join('')}`});

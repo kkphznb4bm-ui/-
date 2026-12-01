@@ -200,6 +200,32 @@ elif clip == 24:
         for k in np.arange(2.0 + f * .5, DUR, 1.5): add(k, sweep(300, 1800, .3), .1); add(k + .3, lp(noise(.4), .3) * np.exp(-T(.4) * 8), .6)  # фейерверк
     for i, n in enumerate([76, 74, 72, 71]): add(3.6 + i * .25, tone(midi(n), .3, 'tri', .02, .2, vib=.015), .2)   # слёзы
     for i, n in enumerate([72, 76, 79, 84]): add(4.6 + i * .1, tone(midi(n), .3, 'sine', .005, .25), .15)
+elif clip == 25:
+    for a, b, big in ((.4, 1.5, 0), (1.6, 2.7, 0), (2.8, 4.0, 1)):
+        add(a, lp(noise(b - a if big else (b - a) / 2), .15) * (1.6 if big else 1.0), .8)   # реактивный рёв
+        add(a, sweep(150, 600 if big else 300, (b - a) * (1 if big else .5), 'saw') * .4, .25)
+        if not big: add(a + (b - a) / 2, sweep(500, 120, .4), .25); boom(a + (b - a) * .95)   # глохнет и падает
+    for i, n in enumerate([60, 64, 67, 72, 76, 79]): add(4.4 + i * .1, tone(midi(n), .6, 'sine', .01, .5) * .6 + tone(midi(n + 12), .6, 'sine', .01, .5) * .2, .2)  # «космос»
+    add(4.0, sweep(800, 3000, .4), .2)
+elif clip == 26:
+    for k in np.arange(0, 5.5, .22): add(k, tone(rng.uniform(1800, 2400), .06, 'sine', .002, .05) * (np.arange(int(.06 * SR)) % 400 < 200), .05)  # звонки вдалеке
+    for k in np.arange(1.3, 2.8, .35): add(k, tone(2200, .08, 'sine', .002, .06), .3); add(k + .1, tone(2200, .08, 'sine', .002, .06), .3)  # DING DING
+    add(2.8, tone(midi(84), .3, 'sine', .002, .25), .3)                        # идея
+    b = DUR / 8
+    for i in range(int(2.0 / (b / 2)) + 1): add(3.6 + i * b / 2, tone(midi([72, 76, 79, 76][i % 4]), b * .4, 'square', .003, .05), .08); add(3.6 + i * b / 2, hat(), .3)
+    for i in range(8): add(i * .3, tone(midi([67, 71, 74, 71][i % 4]), .25, 'tri', .005, .1), .1)   # шарманка
+elif clip == 27:
+    t = 0.0; i = 0
+    while t < 4.4:                                                             # ускоряющийся сиртаки
+        sp = 1 + t * .5; b = .5 / sp
+        add(t, tone(midi([62, 64, 65, 67, 69, 67, 65, 64][i % 8]), b * .9, 'tri', .003, .05), .2)
+        add(t, tone(midi([50, 57][i % 2]), b * .8, 'sine', .005, .05), .15)
+        if i % 2 == 0: add(t, kick(), .5)
+        t += b; i += 1
+    for q in range(10):
+        a = .6 + q * .38 + .4
+        if a < DUR: add(a, lp(noise(.12), .9) * np.exp(-T(.12) * 25), 1.0); add(a, tone(rng.uniform(2500, 3500), .1, 'sine', .001, .08), .2)  # бьётся тарелка
+    for k in np.arange(4.4, 5.5, .25): add(k, lp(noise(.15), .1) * env(int(.15 * SR), .02, .1), .4)   # метла
 else:
     for k in (0, .9, 1.8): boom(k)                               # тяжёлые шаги
     add(0, lp(noise(2.0), .03) * env(int(2.0 * SR), .2, .3), 1.2)    # ветер
